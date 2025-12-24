@@ -63,7 +63,7 @@ class AlertViewSet(viewsets.ModelViewSet):
     @action(detail=True, methods=['post'])
     def resolve(self, request, pk=None):
         alert = self.get_object()
-        notes = request.data.get('notes', '')
+        notes = request.data.get('resolution_notes', '')
         if not notes:
              return Response({'error': 'Resolution notes required'}, status=status.HTTP_400_BAD_REQUEST)
         
