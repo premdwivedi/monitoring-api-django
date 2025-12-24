@@ -77,63 +77,107 @@ threat-monitor-api/
 
 ## �📦 Setup Instructions
 
-### Prerequisites
+## 📦 Setup Instructions
 
-- Python 3.11+
-- Git
+You can run the project using **Docker (Recommended)** or setup a **Local Environment (Manual)**.
 
-### Local Development
+### 1️⃣ Environment Setup (Required for both)
 
-1. **Clone the repository:**
-   ```bash
-   git clone <repo_url>
-   cd threat-monitor-api
-   ```
+1.  **Clone the repository:**
+    ```bash
+    git clone https://github.com/premdwivedi/monitoring-api-django.git
+    cd threat-monitor-api
+    ```
 
-2. **Create virtual environment:**
-   ```bash
-   python -m venv venv
-   source venv/bin/activate  # Windows: venv\Scripts\activate
-   ```
+2.  **Create `.env` file:**
+    Copy the example file to `.env`:
+    ```bash
+    cp .env.example .env
+    # Windows
+    copy .env.example .env
+    ```
+    *Modify `.env` values if needed.*
 
-3. **Install dependencies:**
-   ```bash
-   pip install -r requirements.txt
-   ```
+---
 
-4. **Environment Variables:**
-   Copy `.env.example` to `.env` (created automatically in setup).
-   Ensure `DJANGO_SETTINGS_MODULE=config.settings.local`.
+### 🐳 Option A: Docker Startup (Quickest)
 
-5. **Run Migrations:**
-   ```bash
-   python manage.py migrate
-   ```
+Run the entire application (API + Database) with one command.
 
-6. **Create Superuser:**
-   ```bash
-   python manage.py createsuperuser
-   ```
+1.  **Build and Start Containers:**
+    ```bash
+    docker-compose up --build
+    ```
 
-7. **Run Server:**
-   ```bash
-   python manage.py runserver
-   ```
+2.  **Access the Application:**
+    - The API is available at `http://localhost:8000/api/v1/`
+    - Swagger Documentation: `http://localhost:8000/api/docs/`
 
-8. **Access API:**
-   - API Root: `http://localhost:8000/api/v1/`
-   - Swagger Docs: `http://localhost:8000/api/docs/`
+3.  **Run Migrations (if needed just once):**
+    Usually, the entrypoint handles this, but you can run manually:
+    ```bash
+    docker-compose exec web python manage.py migrate
+    ```
+
+4.  **Create Superuser:**
+    ```bash
+    docker-compose exec web python manage.py createsuperuser
+    ```
+
+---
+
+### 🛠️ Option B: Local Development (Manual)
+
+If you want to run Python directly on your machine.
+
+1.  **Prerequisites:**
+    - Python 3.11+
+    - PostgreSQL (Optional, defaults to SQLite)
+
+2.  **Create Virtual Environment:**
+    ```bash
+    python -m venv venv
+    
+    # Linux/Mac
+    source venv/bin/activate
+    
+    # Windows
+    venv\Scripts\activate
+    ```
+
+3.  **Install Dependencies:**
+    ```bash
+    pip install -r requirements.txt
+    ```
+
+4.  **Apply Migrations:**
+    ```bash
+    python manage.py migrate
+    ```
+
+5.  **Create Superuser:**
+    ```bash
+    python manage.py createsuperuser
+    ```
+
+6.  **Run Server:**
+    ```bash
+    python manage.py runserver
+    ```
+
+7.  **Access:**
+    Open `http://127.0.0.1:8000/api/docs/` in your browser.
+
+---
 
 ## 🧪 Running Tests
 
 ```bash
+# Local
 pytest
-```
 
-## 🐳 Docker Setup
-
-```bash
-docker-compose up --build
+# Docker
+docker-compose exec web pytest
 ```
 
 ## 📚 API Documentation
